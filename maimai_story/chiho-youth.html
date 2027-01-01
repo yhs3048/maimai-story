@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>청춘 지방 — maimai 스토리</title><style>
+:root{--card:#ffffffe8;--card2:#f4f1fbd9;--ink:#22212b;--mut:#5f5c73;--acc:#e0457b;--acc2:#2b8fd6;--line:#e4e0ef}
+@media (prefers-color-scheme:dark){:root{--card:#1f1d28ea;--card2:#15141bd0;--ink:#ecebf3;--mut:#aaa6c0;--line:#3a3650}}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);line-height:1.75;background:#2a2340}
+body::before{content:"";position:fixed;inset:-30px;z-index:-1;background:var(--pagebg,linear-gradient(135deg,#ffb3cd,#b3c0ff)) center/cover no-repeat;filter:blur(14px) brightness(.8)}
+a{color:var(--acc2)} .jp{font-family:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
+small.orig{font-size:.66em;color:var(--mut);font-weight:normal;margin-left:.3em}
+body:not(.lang-ko) .L-ko,body:not(.lang-ja) .L-ja,body:not(.lang-en) .L-en{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 24px 60px}
+.hero{background:linear-gradient(135deg,#ff7aa8e6,#7a8cffe6);color:#fff;border-radius:18px;padding:24px 30px;margin:16px 0 24px;box-shadow:0 10px 30px #0004}
+.hero h1{margin:0 0 6px} .hero a{color:#fff} .hero small.orig{color:#fffc}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+h2.sec{color:#fff;text-shadow:0 2px 8px #0008}
+.scard{display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px #0003}
+.scard:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0005}
+.scard .thumb{height:140px;background:center/cover no-repeat;position:relative} .scard .thumb .icons{position:absolute;left:8px;bottom:-22px;display:flex;gap:4px}
+.scard .thumb .icons img{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #fff;object-fit:cover;object-position:top;box-shadow:0 2px 6px #0004}
+.scard .sc{padding:28px 14px 12px} .scard h2{margin:0;font-size:18px} .scard p{margin:4px 0 0;font-size:13px;color:var(--mut)} .scard .cnt{font-size:12px;color:var(--acc)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;padding:10px 14px;margin:0 -14px;background:var(--card);backdrop-filter:blur(8px);border-radius:0 0 14px 14px;box-shadow:0 4px 14px #0003}
+.btn,.top a.back{text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer;font:inherit;font-size:14px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden} .lang button{border:0;background:transparent;padding:4px 12px;cursor:pointer;color:var(--ink);font:inherit;font-size:14px}
+body.lang-ko .lang [data-l=ko],body.lang-ja .lang [data-l=ja],body.lang-en .lang [data-l=en]{background:var(--acc);color:#fff}
+.top input{flex:1;min-width:150px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} .toc a{background:var(--card);border-radius:999px;padding:3px 12px;text-decoration:none;font-size:14px;color:var(--ink);box-shadow:0 2px 8px #0002}
+.toc a small{color:var(--mut);font-size:11px}
+.area{border-radius:18px;margin:26px 0;scroll-margin-top:70px;overflow:hidden;box-shadow:0 10px 30px #0005;background:var(--card)}
+.ahead{position:relative;padding:22px 24px 18px;min-height:190px;color:#fff;background:linear-gradient(90deg,#000b 0%,#0007 45%,#0000 75%),var(--bg) center/cover no-repeat;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.ahead header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1 1 320px} .ahead h3{margin:0;font-size:24px;text-shadow:0 2px 6px #000a} .ahead small.orig{color:#fffc}
+.ahead .tagline{position:absolute;top:14px;left:24px;margin:0;font-weight:600;color:#ffd1e1;text-shadow:0 1px 4px #000;max-width:60%;font-size:14px}
+.ahead .loc img{height:130px;border-radius:10px;display:block;filter:drop-shadow(0 4px 10px #0008)}
+.abody{padding:16px 24px 20px}
+.ver{background:var(--acc);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap} .ver.old{background:#888}
+.abody>div>p{margin:.5em 0} h5{margin:20px 0 10px;font-size:15px;color:var(--mut);border-bottom:1px dashed var(--line)}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.char{display:flex;gap:12px;background:var(--card2);border-radius:12px;padding:10px} .char>a>img{width:110px;height:110px;object-fit:contain;border-radius:10px;background:#0001}
+.char h4{margin:0;font-size:15px} .char p{margin:0 0 4px;font-size:14px} .char p.team{font-size:12px;color:var(--mut)} .serif{font-style:italic;color:var(--mut);font-size:13px!important}
+.credit{font-size:11px!important;color:var(--mut)}
+.oldgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))} .char.old{flex-direction:column;margin:0;align-items:center} .char.old>a>img{width:100%;height:220px}
+.char.old figcaption{text-align:center;display:flex;flex-direction:column;align-items:center} .ico{width:48px;height:48px;object-fit:contain}
+.songs{display:flex;flex-direction:column;gap:12px} .song{display:flex;gap:16px;background:var(--card2);border-radius:12px;padding:12px}
+.jacket{width:150px;height:150px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 3px 10px #0003} .jacket.none{background:#0001}
+.song h4{margin:0;font-size:16px} a.stitle{color:var(--ink);text-decoration:none} a.stitle:hover{color:var(--acc);text-decoration:underline} .yt{font-size:11px;color:#fff;background:#e33;border-radius:4px;padding:0 5px;vertical-align:2px} .no{color:var(--acc)} .artist{margin:0 0 6px;font-size:12px;color:var(--mut)} .sbody p{margin:.45em 0} .muted{color:var(--mut);font-style:italic}
+@media(max-width:700px){.song{flex-direction:column} .jacket{width:100%;height:auto} .wrap{padding:10px} .ahead .loc img{height:90px} .ahead .tagline{position:static;max-width:none}}
+.meta,.note{font-size:13px;color:var(--mut)} .sintro{opacity:.95}
+.pn{border-bottom:1.5px dotted var(--acc);cursor:help}
+#pop{position:fixed;z-index:99;pointer-events:none;display:none;background:var(--card);border-radius:14px;padding:6px;box-shadow:0 8px 24px #0006}
+#pop img{width:150px;height:150px;object-fit:contain;display:block}
+.gallery{display:flex;flex-wrap:wrap;gap:8px} .gallery img{height:140px;border-radius:8px}
+.panel{background:var(--card);border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px #0004;margin:18px 0}
+.kchars{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px} .kchar{display:flex;gap:12px;background:var(--card);border-radius:12px;padding:10px;box-shadow:0 4px 14px #0003}
+.kchar img{width:150px;height:220px;object-fit:cover;object-position:top;border-radius:8px} .kchar h4{margin:0} .kchar p{font-size:13px;margin:4px 0}
+.kchar table{font-size:12px;border-collapse:collapse} .kchar th{text-align:left;color:var(--mut);padding-right:8px;font-weight:normal;white-space:nowrap}
+.hide{display:none!important}
+.pager{display:flex;justify-content:space-between;margin-top:30px;gap:8px} .pager a{text-decoration:none;background:var(--card);padding:6px 14px;border-radius:999px;color:var(--ink);box-shadow:0 2px 8px #0003}
+</style></head><body class="lang-ko" style="--pagebg:url('../maimai_art/bg/youth.jpg')">
+<div class="wrap">
+<div class="top"><a class="back" href="index.html"><span class="L-ko">← 지방 목록</span><span class="L-ja">← ちほー一覧</span><span class="L-en">← Chiho list</span></a><b><span class="L-ko">청춘 지방 <small class="jp orig">青春ちほー</small></span><span class="L-ja"><span class="jp">青春ちほー</span></span><span class="L-en">Youth Chiho <small class="jp orig">青春ちほー</small></span></b><span class="lang"><button data-l="ko">한국어</button><button data-l="ja">日本語</button><button data-l="en">English</button></span><input id="q" placeholder="검색 / 検索 / Search"></div>
+<div class="hero"><h1><span class="L-ko">청춘 지방 <small class="jp orig">青春ちほー</small></span><span class="L-ja"><span class="jp">青春ちほー</span></span><span class="L-en">Youth Chiho <small class="jp orig">青春ちほー</small></span></h1><div class="L-ko"><p>학원 청춘물 분위기의 지방.</p></div><div class="L-ja"></div><div class="L-en"><p>A chiho with a school-youth atmosphere.</p></div><p style="font-size:13px;opacity:.9"><span class="L-ko">총 1개 장</span><span class="L-ja">全1章</span><span class="L-en">1 chapters</span></p></div>
+<nav class="toc"><a href="#a-youth"><span class="L-ko">청춘 지방 <small class="jp orig">青春ちほー</small></span><span class="L-ja"><span class="jp">青春ちほー</span></span><span class="L-en">Youth Chiho <small class="jp orig">青春ちほー</small></span> <small><span class="L-ko">구작</span><span class="L-ja">旧作</span><span class="L-en">Legacy</span></small></a></nav>
+
+<section class="area" id="a-youth" style="--bg:url('../maimai_art/bg/youth.jpg')">
+  <div class="ahead">
+    <header><span class="ver old"><span class="L-ko">구작</span><span class="L-ja">旧作</span><span class="L-en">Legacy</span></span><h3><span class="L-ko">청춘 지방 <small class="jp orig">青春ちほー</small></span><span class="L-ja"><span class="jp">青春ちほー</span></span><span class="L-en">Youth Chiho <small class="jp orig">青春ちほー</small></span></h3></header>
+    <a class="loc" href="../maimai_art/location/youth.png" target="_blank"><img loading="lazy" src="../maimai_art/location/youth.png" alt=""></a>
+  </div>
+  <div class="abody">
+  <div class="L-ko"><p class="note">maimai でらっくす 이전 시절의 지방입니다. 공식 사이트에는 상세 스토리 텍스트 없이 캐릭터 일러스트와 이름만 남아 있어 등장 캐릭터를 소개합니다.</p></div><div class="L-ja"><p class="note jp">maimai でらっくす以前のちほーです。公式サイトにはストーリーテキストがなく、キャラクターのみ掲載されています。</p></div><div class="L-en"><p class="note">A chiho from before maimai でらっくす (DX). The official site keeps only character illustrations and names, with no story text, so this section introduces the characters.</p></div>
+  <div class="chars oldgrid"><figure class="char old"><a href="../maimai_art/01_117e165e332a.png" target="_blank"><img loading="lazy" src="../maimai_art/01_117e165e332a.png" alt=""></a><figcaption><img class="ico" loading="lazy" src="../maimai_art/01_d733d50c62d5.png" alt=""><b><span class="L-ko">미즈노 마이 <small class="jp orig">水野 舞衣</small></span><span class="L-ja"><span class="jp">水野 舞衣</span></span><span class="L-en">Mai Mizuno <small class="jp orig">水野 舞衣</small></span></b></figcaption></figure><figure class="char old"><a href="../maimai_art/02_f789a9852198.png" target="_blank"><img loading="lazy" src="../maimai_art/02_f789a9852198.png" alt=""></a><figcaption><img class="ico" loading="lazy" src="../maimai_art/02_d6afa1b1e560.png" alt=""><b><span class="L-ko">아오누마 유 <small class="jp orig">青沼 優</small></span><span class="L-ja"><span class="jp">青沼 優</span></span><span class="L-en">Yu Aonuma <small class="jp orig">青沼 優</small></span></b></figcaption></figure><figure class="char old"><a href="../maimai_art/03_f590a09d3daf.png" target="_blank"><img loading="lazy" src="../maimai_art/03_f590a09d3daf.png" alt=""></a><figcaption><img class="ico" loading="lazy" src="../maimai_art/03_92843f01fa44.png" alt=""><b><span class="L-ko">아오이 토모에 <small class="jp orig">葵 巴</small></span><span class="L-ja"><span class="jp">葵 巴</span></span><span class="L-en">Tomoe Aoi <small class="jp orig">葵 巴</small></span></b></figcaption></figure><figure class="char old"><a href="../maimai_art/04_1e36f03efcbc.png" target="_blank"><img loading="lazy" src="../maimai_art/04_1e36f03efcbc.png" alt=""></a><figcaption><img class="ico" loading="lazy" src="../maimai_art/04_401a5d252174.png" alt=""><b><span class="L-ko">하나다 미소라 <small class="jp orig">花田 美空</small></span><span class="L-ja"><span class="jp">花田 美空</span></span><span class="L-en">Misora Hanada <small class="jp orig">花田 美空</small></span></b></figcaption></figure><figure class="char old"><a href="../maimai_art/05_d663d7df900e.png" target="_blank"><img loading="lazy" src="../maimai_art/05_d663d7df900e.png" alt=""></a><figcaption><img class="ico" loading="lazy" src="../maimai_art/05_76e2cec64bfe.png" alt=""><b><span class="L-ko">아사기 코이치 <small class="jp orig">浅葱 光一</small></span><span class="L-ja"><span class="jp">浅葱 光一</span></span><span class="L-en">Koichi Asagi <small class="jp orig">浅葱 光一</small></span></b></figcaption></figure></div>
+  <p class="meta"><span class="L-ko">디자인</span><span class="L-ja">デザイン</span><span class="L-en">Design</span>: チョウ　ショウゲイ (アイデアフラッド合同会社) · <span class="L-ko">무비</span><span class="L-ja">ムービー</span><span class="L-en">Movie</span>: maimai TEAM · <a href="https://www.youtube.com/watch?v=lv3fWN8ehA8" target="_blank"><span class="L-ko">지방 영상 ▶</span><span class="L-ja">ちほー動画 ▶</span><span class="L-en">Chiho video ▶</span></a></p>
+  </div>
+</section>
+<div class="pager"><a href="chiho-start.html">← <span class="L-ko">시작의 지방 <small class="jp orig">はじまりのちほー</small></span><span class="L-ja"><span class="jp">はじまりのちほー</span></span><span class="L-en">Beginning Chiho <small class="jp orig">はじまりのちほー</small></span></a><a href="index.html"><span class="L-ko">지방 목록</span><span class="L-ja">ちほー一覧</span><span class="L-en">Chiho list</span></a><a href="chiho-mikan.html"><span class="L-ko">미칸가오카 지방 <small class="jp orig">みかんヶ岡ちほー</small></span><span class="L-ja"><span class="jp">みかんヶ岡ちほー</span></span><span class="L-en">Mikangaoka Chiho <small class="jp orig">みかんヶ岡ちほー</small></span> →</a></div></div><script>
+(function(){
+const b=document.body;const LS=['ko','ja','en'];const set=l=>{if(!LS.includes(l))l='ko';LS.forEach(x=>b.classList.toggle('lang-'+x,x===l));document.documentElement.lang=l;try{localStorage.setItem('mmLang',l)}catch(e){}};
+let l='ko';try{l=localStorage.getItem('mmLang')||'ko'}catch(e){}set(l);
+document.querySelectorAll('.lang button').forEach(x=>x.onclick=()=>set(x.dataset.l));
+const q=document.getElementById('q');if(q)q.oninput=()=>{const t=q.value.trim().toLowerCase();
+document.querySelectorAll('.area,.kchar').forEach(a=>a.classList.toggle('hide',!!t&&!a.textContent.toLowerCase().includes(t)));};
+const pop=document.createElement('div');pop.id='pop';const im=document.createElement('img');pop.appendChild(im);b.appendChild(pop);
+const place=e=>{const w=166,h=166;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth)x=e.clientX-w-10;if(y+h>innerHeight)y=e.clientY-h-10;pop.style.left=x+'px';pop.style.top=y+'px'};
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.pn');if(!t)return;im.src=t.dataset.img;pop.style.display='block';place(e)});
+document.addEventListener('mousemove',e=>{if(pop.style.display==='block')place(e)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.pn'))pop.style.display='none'});
+})();
+</script></body></html>

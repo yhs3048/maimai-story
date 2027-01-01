@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파리(파티) 지방 — maimai 스토리</title><style>
+:root{--card:#ffffffe8;--card2:#f4f1fbd9;--ink:#22212b;--mut:#5f5c73;--acc:#e0457b;--acc2:#2b8fd6;--line:#e4e0ef}
+@media (prefers-color-scheme:dark){:root{--card:#1f1d28ea;--card2:#15141bd0;--ink:#ecebf3;--mut:#aaa6c0;--line:#3a3650}}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);line-height:1.75;background:#2a2340}
+body::before{content:"";position:fixed;inset:-30px;z-index:-1;background:var(--pagebg,linear-gradient(135deg,#ffb3cd,#b3c0ff)) center/cover no-repeat;filter:blur(14px) brightness(.8)}
+a{color:var(--acc2)} .jp{font-family:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
+small.orig{font-size:.66em;color:var(--mut);font-weight:normal;margin-left:.3em}
+body:not(.lang-ko) .L-ko,body:not(.lang-ja) .L-ja,body:not(.lang-en) .L-en{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 24px 60px}
+.hero{background:linear-gradient(135deg,#ff7aa8e6,#7a8cffe6);color:#fff;border-radius:18px;padding:24px 30px;margin:16px 0 24px;box-shadow:0 10px 30px #0004}
+.hero h1{margin:0 0 6px} .hero a{color:#fff} .hero small.orig{color:#fffc}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+h2.sec{color:#fff;text-shadow:0 2px 8px #0008}
+.scard{display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px #0003}
+.scard:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0005}
+.scard .thumb{height:140px;background:center/cover no-repeat;position:relative} .scard .thumb .icons{position:absolute;left:8px;bottom:-22px;display:flex;gap:4px}
+.scard .thumb .icons img{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #fff;object-fit:cover;object-position:top;box-shadow:0 2px 6px #0004}
+.scard .sc{padding:28px 14px 12px} .scard h2{margin:0;font-size:18px} .scard p{margin:4px 0 0;font-size:13px;color:var(--mut)} .scard .cnt{font-size:12px;color:var(--acc)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;padding:10px 14px;margin:0 -14px;background:var(--card);backdrop-filter:blur(8px);border-radius:0 0 14px 14px;box-shadow:0 4px 14px #0003}
+.btn,.top a.back{text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer;font:inherit;font-size:14px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden} .lang button{border:0;background:transparent;padding:4px 12px;cursor:pointer;color:var(--ink);font:inherit;font-size:14px}
+body.lang-ko .lang [data-l=ko],body.lang-ja .lang [data-l=ja],body.lang-en .lang [data-l=en]{background:var(--acc);color:#fff}
+.top input{flex:1;min-width:150px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} .toc a{background:var(--card);border-radius:999px;padding:3px 12px;text-decoration:none;font-size:14px;color:var(--ink);box-shadow:0 2px 8px #0002}
+.toc a small{color:var(--mut);font-size:11px}
+.area{border-radius:18px;margin:26px 0;scroll-margin-top:70px;overflow:hidden;box-shadow:0 10px 30px #0005;background:var(--card)}
+.ahead{position:relative;padding:22px 24px 18px;min-height:190px;color:#fff;background:linear-gradient(90deg,#000b 0%,#0007 45%,#0000 75%),var(--bg) center/cover no-repeat;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.ahead header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1 1 320px} .ahead h3{margin:0;font-size:24px;text-shadow:0 2px 6px #000a} .ahead small.orig{color:#fffc}
+.ahead .tagline{position:absolute;top:14px;left:24px;margin:0;font-weight:600;color:#ffd1e1;text-shadow:0 1px 4px #000;max-width:60%;font-size:14px}
+.ahead .loc img{height:130px;border-radius:10px;display:block;filter:drop-shadow(0 4px 10px #0008)}
+.abody{padding:16px 24px 20px}
+.ver{background:var(--acc);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap} .ver.old{background:#888}
+.abody>div>p{margin:.5em 0} h5{margin:20px 0 10px;font-size:15px;color:var(--mut);border-bottom:1px dashed var(--line)}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.char{display:flex;gap:12px;background:var(--card2);border-radius:12px;padding:10px} .char>a>img{width:110px;height:110px;object-fit:contain;border-radius:10px;background:#0001}
+.char h4{margin:0;font-size:15px} .char p{margin:0 0 4px;font-size:14px} .char p.team{font-size:12px;color:var(--mut)} .serif{font-style:italic;color:var(--mut);font-size:13px!important}
+.credit{font-size:11px!important;color:var(--mut)}
+.oldgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))} .char.old{flex-direction:column;margin:0;align-items:center} .char.old>a>img{width:100%;height:220px}
+.char.old figcaption{text-align:center;display:flex;flex-direction:column;align-items:center} .ico{width:48px;height:48px;object-fit:contain}
+.songs{display:flex;flex-direction:column;gap:12px} .song{display:flex;gap:16px;background:var(--card2);border-radius:12px;padding:12px}
+.jacket{width:150px;height:150px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 3px 10px #0003} .jacket.none{background:#0001}
+.song h4{margin:0;font-size:16px} a.stitle{color:var(--ink);text-decoration:none} a.stitle:hover{color:var(--acc);text-decoration:underline} .yt{font-size:11px;color:#fff;background:#e33;border-radius:4px;padding:0 5px;vertical-align:2px} .no{color:var(--acc)} .artist{margin:0 0 6px;font-size:12px;color:var(--mut)} .sbody p{margin:.45em 0} .muted{color:var(--mut);font-style:italic}
+@media(max-width:700px){.song{flex-direction:column} .jacket{width:100%;height:auto} .wrap{padding:10px} .ahead .loc img{height:90px} .ahead .tagline{position:static;max-width:none}}
+.meta,.note{font-size:13px;color:var(--mut)} .sintro{opacity:.95}
+.pn{border-bottom:1.5px dotted var(--acc);cursor:help}
+#pop{position:fixed;z-index:99;pointer-events:none;display:none;background:var(--card);border-radius:14px;padding:6px;box-shadow:0 8px 24px #0006}
+#pop img{width:150px;height:150px;object-fit:contain;display:block}
+.gallery{display:flex;flex-wrap:wrap;gap:8px} .gallery img{height:140px;border-radius:8px}
+.panel{background:var(--card);border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px #0004;margin:18px 0}
+.kchars{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px} .kchar{display:flex;gap:12px;background:var(--card);border-radius:12px;padding:10px;box-shadow:0 4px 14px #0003}
+.kchar img{width:150px;height:220px;object-fit:cover;object-position:top;border-radius:8px} .kchar h4{margin:0} .kchar p{font-size:13px;margin:4px 0}
+.kchar table{font-size:12px;border-collapse:collapse} .kchar th{text-align:left;color:var(--mut);padding-right:8px;font-weight:normal;white-space:nowrap}
+.hide{display:none!important}
+.pager{display:flex;justify-content:space-between;margin-top:30px;gap:8px} .pager a{text-decoration:none;background:var(--card);padding:6px 14px;border-radius:999px;color:var(--ink);box-shadow:0 2px 8px #0003}
+</style></head><body class="lang-ko" style="--pagebg:url('../maimai_art/bg/party2.jpg')">
+<div class="wrap">
+<div class="top"><a class="back" href="index.html"><span class="L-ko">← 지방 목록</span><span class="L-ja">← ちほー一覧</span><span class="L-en">← Chiho list</span></a><b><span class="L-ko">파리(파티) 지방 <small class="jp orig">パーリィちほー</small></span><span class="L-ja"><span class="jp">パーリィちほー</span></span><span class="L-en">Pa-ri (Party) Chiho <small class="jp orig">パーリィちほー</small></span></b><span class="lang"><button data-l="ko">한국어</button><button data-l="ja">日本語</button><button data-l="en">English</button></span><input id="q" placeholder="검색 / 検索 / Search"></div>
+<div class="hero"><h1><span class="L-ko">파리(파티) 지방 <small class="jp orig">パーリィちほー</small></span><span class="L-ja"><span class="jp">パーリィちほー</span></span><span class="L-en">Pa-ri (Party) Chiho <small class="jp orig">パーリィちほー</small></span></h1><div class="L-ko"><p>1년 내내 연회가 열리는 별. 오토히메와 라즈의 댄스 배틀과 게임센터 소동.</p></div><div class="L-ja"></div><div class="L-en"><p>A star with banquets all year round. Otohime and Raz&#x27;s dance battle and an arcade commotion.</p></div><p style="font-size:13px;opacity:.9"><span class="L-ko">총 2개 장</span><span class="L-ja">全2章</span><span class="L-en">2 chapters</span></p></div>
+<nav class="toc"><a href="#a-party"><span class="L-ko">파리 지방 (파티 지방) <small class="jp orig">パーリィちほー</small></span><span class="L-ja"><span class="jp">パーリィちほー</span></span><span class="L-en">Pa-ri Chiho (Party Chiho) <small class="jp orig">パーリィちほー</small></span> <small><span class="L-ko">BUDDiES</span><span class="L-ja">BUDDiES</span><span class="L-en">BUDDiES</span></small></a><a href="#a-party2"><span class="L-ko">파리 지방 2 <small class="jp orig">パーリィちほー2</small></span><span class="L-ja"><span class="jp">パーリィちほー2</span></span><span class="L-en">Pa-ri Chiho 2 <small class="jp orig">パーリィちほー2</small></span> <small><span class="L-ko">BUDDiES PLUS</span><span class="L-ja">BUDDiES PLUS</span><span class="L-en">BUDDiES PLUS</span></small></a></nav>
+
+<section class="area" id="a-party" style="--bg:url('../maimai_art/bg/party.jpg')">
+  <div class="ahead">
+    <header><span class="ver">BUDDiES</span><h3><span class="L-ko">파리 지방 (파티 지방) <small class="jp orig">パーリィちほー</small></span><span class="L-ja"><span class="jp">パーリィちほー</span></span><span class="L-en">Pa-ri Chiho (Party Chiho) <small class="jp orig">パーリィちほー</small></span></h3></header>
+    <p class="tagline jp">毎日お祭りパーリィナイっ☆なちほー</p>
+    <a class="loc" href="../maimai_art/location/party.png" target="_blank"><img loading="lazy" src="../maimai_art/location/party.png" alt=""></a>
+  </div>
+  <div class="abody">
+  <div class="L-ko"><p>매일 축제 &#x27;파-리 나이트☆&#x27;인 지방. <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>는 지금 막 궁지에 몰려 있다. &#x27;시폰, 솔트, 으아아앙~~~!&#x27; 시야에서 멀어지는 것은 별의 생탄제 회장. 새빨간 스포츠카 운전석에서 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>가 &#x27;기대되는구나~&#x27; 하고 말을 걸지만 그럴 상황이 아니다.</p><p>영문도 모른 채 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>가 끌려가는 그 별은, 1년 내내 &#x27;연회(宴)&#x27;로 북적이는 행성이었다. 연회에서 이기려면 &#x27;호흡이 맞는 춤&#x27;이 필수. 제멋대로인 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>와 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>는 우승 트로피를 손에 넣을 수 있을까? 용궁성의 <span class="pn" data-img="../maimai_art/04_f1e420e66dcb.png">거북이</span>와 <span class="pn" data-img="../maimai_art/05_8f9ff539040f.png">도미</span>, <span class="pn" data-img="../maimai_art/06_44e01b64f088.png">댄디 댄</span>, &#x27;SD <span class="pn" data-img="../maimai_art/03_c589ac0345ba.png">미츠요시 타케노부</span>&#x27;, 오샤마 우유의 <span class="pn" data-img="../maimai_art/07_e98f08f2a1ec.png">샤마</span>와 <span class="pn" data-img="../maimai_art/08_d8e707782229.png">미루쿠</span>도 파티에 합류한다.</p></div><div class="L-ja"><p class="jp"><span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>は今まさに窮地に立たされています。「シフォンちゃん、ソルトちゃん、ふえええ～～～っ！」視界から遠ざかっていくのは、星の生誕祭の会場です。真っ赤なスポーツカーの運転席から、<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>が「楽しみじゃの～」と話しかけてきますがそれどころではありません。<span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>がよくわからないまま連行されていくその星は、一年中「宴」で賑わう惑星なのでした。</p></div><div class="L-en"><p>A chiho where every day is the &#x27;Pa-ri Night☆&#x27; festival. <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> is in a tight spot right now. &#x27;Chiffon, Salt, waaah~~~!&#x27; Receding from view is the Star Birthday Festival venue. In the driver&#x27;s seat of a bright red sports car, <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span> calls, &#x27;How exciting~&#x27;, but this is no time for that.</p><p>The star <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> is dragged to without knowing why is a planet bustling with &#x27;banquets&#x27; all year round. To win a banquet, a &#x27;dance in perfect sync&#x27; is a must. Can the willful <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span> and <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> get the winner&#x27;s trophy? The Dragon Palace&#x27;s turtle and sea bream, <span class="pn" data-img="../maimai_art/06_44e01b64f088.png">Dandy Dan</span>, &#x27;SD <span class="pn" data-img="../maimai_art/03_c589ac0345ba.png">Mitsuyoshi</span> <span class="pn" data-img="../maimai_art/03_c589ac0345ba.png">Takenobu</span>&#x27;, and Oshama <span class="pn" data-img="../maimai_art/08_d8e707782229.png">Milk</span>&#x27;s <span class="pn" data-img="../maimai_art/07_e98f08f2a1ec.png">Shama</span> and <span class="pn" data-img="../maimai_art/08_d8e707782229.png">Milk</span> also join the party.</p></div>
+  <h5><span class="L-ko">등장 캐릭터</span><span class="L-ja">キャラクター</span><span class="L-en">Characters</span></h5>
+  <div class="chars">
+    <article class="char">
+      <a href="../maimai_art/01_51bc1af5b5f8.png" target="_blank"><img loading="lazy" src="../maimai_art/01_51bc1af5b5f8.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">오토히메 (버디즈) <small class="jp orig">乙姫（ばでぃーず）</small></span><span class="L-ja"><span class="jp">乙姫（ばでぃーず）</span></span><span class="L-en">Otohime (BUDDiES) <small class="jp orig">乙姫（ばでぃーず）</small></span></h4>
+        <p class="team"><span class="L-ko">용궁성 <small class="jp orig">竜宮城</small></span><span class="L-ja"><span class="jp">竜宮城</span></span><span class="L-en">Ryugu Palace <small class="jp orig">竜宮城</small></span></p>
+        <div class="L-ko"><p>&#x27;지상에 연회 구경 다녀오겠노라&#x27;며 바다를 나올 정도로 연회를 좋아하는 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>. 귀가 열차를 기다리던 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>가 &#x27;이 우주엔 매일 연회를 하는 별이 있대&#x27;라고 한 세상 이야기가 소동의 시작이었다. &#x27;대, 대단하구나~! 그대, 당장 그 연회별로 나를 안내하라!&#x27; 끌려간 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>는 무사히 CAFÉ MiLK로 돌아갈 수 있을까!?</p></div><div class="L-ja"><p class="jp">「地上へ宴の見物にいってくるぞよ」と海を出る程、宴好きな<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>。そんな彼女に、帰りの汽車を待っていた<span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>が話した、ある世間話が騒動の始まりだった。「あのね、この宇宙には、毎日宴をしてる星があるんだって。……って、どうしたの？ プルプルして」「す、す……スゴイのじゃ～！ お主、今すぐその宴星にわらわを案内せい！」さあ大変、引きずられて行った<span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>は無事にCAFÉ MiLKに帰る事ができるのか！？</p></div><div class="L-en"><p><span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span> loves banquets so much she left the sea saying &#x27;I shall go see the banquets on land.&#x27; The start of the commotion was small talk from <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span>, waiting for the train home: &#x27;They say there&#x27;s a star in this universe with a banquet every day.&#x27; &#x27;Th-that&#x27;s amazing~! You, guide me to that banquet star at once!&#x27; Can the dragged-along <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> make it back to CAFÉ MiLK safely!?</p></div>
+        <p class="serif">「<span class="L-ko">매일 연회…… 이 얼마나 매혹적인 울림이냐<br>팔이 근질거리는구나~~!</span><span class="L-ja">まいにち宴……なんと魅惑的な響きじゃ<br>腕がなるではないか～～！</span><span class="L-en">A banquet every day...... what an enchanting ring<br>My arms are itching~~!</span>」</p>
+        <p class="credit">illust: SEGA</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/02_36dcb173d50e.png" target="_blank"><img loading="lazy" src="../maimai_art/02_36dcb173d50e.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">라즈 (버디즈) <small class="jp orig">ラズ（ばでぃーず）</small></span><span class="L-ja"><span class="jp">ラズ（ばでぃーず）</span></span><span class="L-en">Raz (BUDDiES) <small class="jp orig">ラズ（ばでぃーず）</small></span></h4>
+        <p class="team">CAFÉ MiLK</p>
+        <div class="L-ko"><p>&#x27;우리의 목표는 우승이니라! 저 금빛 트로피를 손에 넣자! 왜냐하면…… 우에사마 컬러니까!&#x27; 즐거운 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>와 달리 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>는 불안투성이. 연회에서 이기려면 &#x27;호흡이 맞는 춤&#x27;이 필수인데, 제멋대로인 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>와 잘 출 수 있을까? &#x27;역시 돌아가자~&#x27; 하려던 말은 DJ의 콜과 관객의 함성에 묻혀 버렸다. &#x27;여기까지 왔으면 할 수밖에…… 없지!&#x27;</p></div><div class="L-ja"><p class="jp">「われらの目標は優勝じゃ！ あの金ピカトロフィーを手に入れるぞ！ なぜなら……上様カラーだからじゃっ」楽しそうに笑う<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>に対し、<span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>は不安で一杯。宴で勝ち上がるには、〈息の合った舞〉が必須。そんなルールで、ワガママな<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>と上手く踊れるのか……？ 「やっぱり帰ろうよ～」と言いかけた言葉は、宴の開始を告げるDJのコールと、ヒートアップするオーディエンスの歓声にかき消されてしまった。</p></div><div class="L-en"><p>&#x27;Our goal is victory! Let us win that golden trophy! Because...... it&#x27;s Uesama color!&#x27; Unlike the delighted <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span>, <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> is full of worry. To win a banquet a &#x27;dance in perfect sync&#x27; is a must, but can she dance well with the willful <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span>? &#x27;Let&#x27;s just go back~&#x27;, she started to say, drowned out by the DJ&#x27;s call and the crowd&#x27;s roar. &#x27;Now that we&#x27;re here, we&#x27;ve got no choice...... but to do it!&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">여기까지 와 버렸으면<br>할 수밖에…… 없겠지!</span><span class="L-ja">もうここまで来ちゃったら、<br>やるっきゃない……よね！</span><span class="L-en">Now that we&#x27;ve come this far<br>we&#x27;ve got no choice...... but to do it!</span>」</p>
+        <p class="credit">illust: SEGA</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/03_c589ac0345ba.png" target="_blank"><img loading="lazy" src="../maimai_art/03_c589ac0345ba.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">SD 미츠요시 타케노부 <small class="jp orig">SD光吉猛修</small></span><span class="L-ja"><span class="jp">SD光吉猛修</span></span><span class="L-en">SD Takenobu Mitsuyoshi <small class="jp orig">SD光吉猛修</small></span></h4>
+        <p class="team">SEGA</p>
+        <div class="L-ko"><p>스포츠카로 멋지게 등장하는 &#x27;삼바디(Somebody)&#x27;! 아방가르드하고 위험한, 어른의 매력이 가득한 댄스는 필견! &#x27;&quot;나&quot;를 드러내도 되지 않아?&#x27;</p></div><div class="L-ja"><p class="jp">スポーツカーで颯爽と現れるサンバディ！アバンギャルドでキケンな、大人の魅力全開のダンスは必見！</p></div><div class="L-en"><p>&#x27;Somebody&#x27;, making a cool entrance in a sports car! Avant-garde, dangerous dance full of grown-up charm: a must-see! &#x27;Isn&#x27;t it fine to show &quot;yourself&quot;?&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">&quot;나&quot;를 드러내도 되지 않아?</span><span class="L-ja">「オレ」さらけ出していいんじゃない？</span><span class="L-en">Isn&#x27;t it fine to show &quot;yourself&quot;?</span>」</p>
+        <p class="credit">illust: とあざ</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/04_f1e420e66dcb.png" target="_blank"><img loading="lazy" src="../maimai_art/04_f1e420e66dcb.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">SD 거북이 <small class="jp orig">SD亀</small></span><span class="L-ja"><span class="jp">SD亀</span></span><span class="L-en">SD Turtle <small class="jp orig">SD亀</small></span></h4>
+        <p class="team"><span class="L-ko">용궁성 <small class="jp orig">竜宮城</small></span><span class="L-ja"><span class="jp">竜宮城</span></span><span class="L-en">Ryugu Palace <small class="jp orig">竜宮城</small></span></p>
+        <div class="L-ko"><p>악기 전반으로는 성에 차지 않아 &#x27;<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>님을 본받아 춤도 익히자!&#x27;라고 생각했는지는 모르지만, 이번엔 댄서로 참가. 꽤 괜찮은 스텝을 선보인다. &#x27;그나저나 이 &quot;수트&quot;라는 건 답답하네요……&#x27;</p></div><div class="L-ja"><p class="jp">楽器全般では飽き足らず「<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>様を見習って舞も習得するぞ！」……と思ったかは定かではないが、今回ダンサーとして参加。なかなかのステップを披露している。</p></div><div class="L-en"><p>Not satisfied with just instruments, perhaps thinking &#x27;Let me learn dance too, following Lady <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span>!&#x27;, he joins as a dancer this time. Shows off some pretty good steps. &#x27;By the way, this &quot;suit&quot; thing is stifling......&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">그나저나<br>이 &quot;수트&quot;라는 건 답답하네요……</span><span class="L-ja">それにしても、<br>この「スーツ」とやらは窮屈ですね……</span><span class="L-en">By the way<br>this &quot;suit&quot; thing is stifling......</span>」</p>
+        <p class="credit">illust: とあざ</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/05_8f9ff539040f.png" target="_blank"><img loading="lazy" src="../maimai_art/05_8f9ff539040f.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">SD 도미 <small class="jp orig">SD鯛</small></span><span class="L-ja"><span class="jp">SD鯛</span></span><span class="L-en">SD Sea Bream <small class="jp orig">SD鯛</small></span></h4>
+        <p class="team"><span class="L-ko">용궁성 <small class="jp orig">竜宮城</small></span><span class="L-ja"><span class="jp">竜宮城</span></span><span class="L-en">Ryugu Palace <small class="jp orig">竜宮城</small></span></p>
+        <div class="L-ko"><p>&#x27;<span class="pn" data-img="../maimai_art/04_f1e420e66dcb.png">거북이</span>가 재밌는 거 하네~&#x27; 하고 분위기 타서 따라왔다. 뭐든 해내는 재주 좋은 <span class="pn" data-img="../maimai_art/05_8f9ff539040f.png">도미</span>라 웃는 얼굴로 화려한 댄스를 선보인다.</p></div><div class="L-ja"><p class="jp">「なんか亀やん面白そうな事してるわ～」とノリでついてきた。何でもこなす器用な鯛なので、笑顔で華麗なダンスを披露する。</p></div><div class="L-en"><p>Caught up in the mood, &#x27;<span class="pn" data-img="../maimai_art/04_f1e420e66dcb.png">Turtle</span>&#x27;s doing something fun~&#x27;, and tagged along. A sea bream who can do anything, showing off flashy dance with a smile.</p></div>
+        <p class="serif">「<span class="L-ko">좋은 노래네~!<br>나도 모르게 웃게 된다니까</span><span class="L-ja">ええ歌やわ～！<br>つい笑顔になってしまいますがな</span><span class="L-en">Great song~!<br>It makes me smile without thinking</span>」</p>
+        <p class="credit">illust: とあざ</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/06_44e01b64f088.png" target="_blank"><img loading="lazy" src="../maimai_art/06_44e01b64f088.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">SD 댄디 댄 <small class="jp orig">SDダンディ・ダン</small></span><span class="L-ja"><span class="jp">SDダンディ・ダン</span></span><span class="L-en">SD Dandy Dan <small class="jp orig">SDダンディ・ダン</small></span></h4>
+        <p class="team">CAFÉ MiLK</p>
+        <div class="L-ko"><p>댄스는 특기 중의 특기. 뭐니 뭐니 해도 레이디들과 사랑을 속삭이는 데는 댄스가 최고니까☆</p></div><div class="L-ja"><p class="jp">ダンスは大の得意さ。なんと言ってもレディ達と愛を語り合うには、ダンスが最高だからね☆</p></div><div class="L-en"><p>Dance is his specialty of specialties. After all, nothing beats dancing for whispering love with the ladies☆</p></div>
+        <p class="serif">「<span class="L-ko">귀에 익지 않은 뮤직이지만<br>멋지네☆(윙크)</span><span class="L-ja">聞きなれないミュージックだけど、<br>素敵だね☆（ウインク）</span><span class="L-en">Music I&#x27;m not used to<br>but cool☆(wink)</span>」</p>
+        <p class="credit">illust: とあざ</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/07_e98f08f2a1ec.png" target="_blank"><img loading="lazy" src="../maimai_art/07_e98f08f2a1ec.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">샤마 (Party☆People☆Princess) <small class="jp orig">しゃま（Party☆People☆Princess）</small></span><span class="L-ja"><span class="jp">しゃま（Party☆People☆Princess）</span></span><span class="L-en">Shama (Party☆People☆Princess) <small class="jp orig">しゃま（Party☆People☆Princess）</small></span></h4>
+        <p class="team"><span class="L-ko">오샤마 우유 <small class="jp orig">おしゃま牛乳</small></span><span class="L-ja"><span class="jp">おしゃま牛乳</span></span><span class="L-en">Oshama Milk <small class="jp orig">おしゃま牛乳</small></span></p>
+        <div class="L-ko"><p><span class="pn" data-img="../maimai_art/07_e98f08f2a1ec.png">샤마</span>와 <span class="pn" data-img="../maimai_art/08_d8e707782229.png">미루쿠</span>가 연 파티의 콘셉트는 &#x27;프린세스 파티&#x27;! 동화 속 공주에게 걸린 마법처럼 언젠가 풀려 버리는…… 일은 없는 것 같다. &#x27;그래! 끝나지 않는 파티의 마법, 멋지지 않아?&#x27;</p></div><div class="L-ja"><p class="jp"><span class="pn" data-img="../maimai_art/07_e98f08f2a1ec.png">しゃま</span>と<span class="pn" data-img="../maimai_art/08_d8e707782229.png">みるく</span>の開いたパーティのコンセプトは〈プリンセスのパーティー〉！それは童話のお姫様にかけられた魔法のように、いつか解けてしまう……なんて事はないみたい。</p></div><div class="L-en"><p>The concept of <span class="pn" data-img="../maimai_art/07_e98f08f2a1ec.png">Shama</span> and <span class="pn" data-img="../maimai_art/08_d8e707782229.png">Milk</span>&#x27;s party is &#x27;Princess Party&#x27;! Like the magic on a fairy-tale princess, will it wear off someday...... seemingly not. &#x27;Right! The magic of a never-ending party, isn&#x27;t it wonderful?&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">맞아! 끝나지 않는 파티의 마법<br>멋지지 않아?</span><span class="L-ja">そうね！終わらないパーティーの魔法<br>なんて素敵じゃない？</span><span class="L-en">Right! The magic of a never-ending party<br>isn&#x27;t it wonderful?</span>」</p>
+        <p class="credit">illust: ちょん＊</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/08_d8e707782229.png" target="_blank"><img loading="lazy" src="../maimai_art/08_d8e707782229.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">미루쿠 (Party☆People☆Princess) <small class="jp orig">みるく（Party☆People☆Princess）</small></span><span class="L-ja"><span class="jp">みるく（Party☆People☆Princess）</span></span><span class="L-en">Milk (Party☆People☆Princess) <small class="jp orig">みるく（Party☆People☆Princess）</small></span></h4>
+        <p class="team"><span class="L-ko">오샤마 우유 <small class="jp orig">おしゃま牛乳</small></span><span class="L-ja"><span class="jp">おしゃま牛乳</span></span><span class="L-en">Oshama Milk <small class="jp orig">おしゃま牛乳</small></span></p>
+        <div class="L-ko"><p>&#x27;파리피&#x27;인 <span class="pn" data-img="../maimai_art/08_d8e707782229.png">미루쿠</span>가 바란 대로, 방 안 가득한 과자와 샌드위치, 컵과 우유병까지 즐겁게 춤춘다. 이것은 끝나지 않는 마법의 파티! &#x27;즐거운 일은 끝나면 재미없다냥! 그러니까 오늘은 계~속 파리냥~!&#x27;</p></div><div class="L-ja"><p class="jp">〈パーリィ―ぴーぽー〉な<span class="pn" data-img="../maimai_art/08_d8e707782229.png">みるく</span>が願った通り、部屋中にあふれるお菓子やサンドイッチ、カップにミルクの瓶までが、楽し気なダンスを繰り広げる。これは終わらない魔法のパーティー！</p></div><div class="L-en"><p>Just as &#x27;party-person&#x27; <span class="pn" data-img="../maimai_art/08_d8e707782229.png">Milk</span> wished, the sweets and sandwiches filling the room, even cups and milk bottles, dance merrily. This is a magical party that never ends! &#x27;Fun things are boring when they end, nya! So today it&#x27;s par~ty all the way, nya~!&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">즐거운 일은 끝나면 재미없다냥!<br>그러니까 오늘은 계~속 파리냥~!</span><span class="L-ja">たのしい事って終わるとつまんないにゃ！<br>だから今日はずっ～とパーリィにゃ～！</span><span class="L-en">Fun things are boring when they end, nya!<br>So today it&#x27;s par~ty all the way, nya~!</span>」</p>
+        <p class="credit">illust: ちょん＊</p>
+      </div>
+    </article></div>
+  <h5><span class="L-ko">에피소드 (곡별 스토리)</span><span class="L-ja">エピソード（楽曲ストーリー）</span><span class="L-en">Episodes (story per song)</span></h5>
+  <div class="songs">
+    <article class="song">
+      <a href="../maimai_art/party-1_cdc48deadd18.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party-1_cdc48deadd18.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#1</span> <a class="stitle" href="https://www.youtube.com/watch?v=eg5rXYJ1a-I" target="_blank" rel="noopener" title="YouTube">NOIZY BOUNCE <span class="yt">▶</span></a></h4>
+        <p class="artist">八王子P feat. ななひら・まめこ</p>
+        <div class="L-ko"><p>다즐링 왕족으로 특별 게스트에 초대된 엘리자비가 &#x27;연회&#x27; 개막을 선언한다. 이곳은 파리 지방, 1년 내내 연회가 열리고 온 우주의 춤꾼이 모이는 별. 무대 위에선 곡에 맞춰 다양한 스텝이 펼쳐지고 회장은 점점 달아오른다. 의욕 넘치게 무대에 오른 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>와 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>였지만, 어째서인지 관객의 텐션은 떨어지기만 하고, 한두 명씩 다른 무대로 옮겨 가 결국 아무도 남지 않았다. &#x27;……어째서냐! 내 춤이 별로라는 것이냐!?&#x27; 어깨를 떨군 두 사람의 귀에 &#x27;와아!&#x27; 하는 함성이 들린다. 무대 위에서 화려한 브레이크를 꽂는 곰들(쌍둥이 쿠마)의 모습. 딱딱 맞는 호흡에 관객들도 점점 그 움직임에 싱크로한다. 그걸 본 <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">오토히메</span>와 <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">라즈</span>는 눈을 반짝이며 &#x27;저거다!&#x27;라고 고개를 끄덕이고, 다시 무대에 오른다.</p></div><div class="L-ja"><p class="jp">ダージリンの王族として、特別ゲストに招かれていたエリザビーは、高らかに「宴」開幕を宣言した。<br>ここはパーリィちほー。年中「宴」が開催され、宇宙中の舞手が集結する星。<br>ステージ上では曲にのって様々なステップが繰り広げられ、会場は徐々にヒートアップしていく。<br>勇んでステージに上がった<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>と<span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>だったが、彼女達のダンスを見ていた観客のテンションはなぜか下がるばかり。一人二人と別のステージに移動して、とうとう誰もいなくなってしまった。<br>人気のなくなったステージから降りた<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>はプリプリと怒っていたが、やがてため息をついた。<br>「……なぜじゃ！ わらわの舞がダメだとでも言うのか！？」「……<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>ちゃん」<br>肩を落とす二人の耳に「わあっ！！」と言う歓声がきこえ、そちらの様子を伺うと、ステージ上で華麗なブレイクをキメたくま達の姿が見えた。双子であるかれらの動きはピッタリと息が合い、楽しそうな観客も、やがて動きにシンクロしていく。その様子を見ていた<span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">乙姫</span>と<span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">ラズ</span>は目を輝かせて「あれじゃ(だね)っ！」と頷きあうと、再びステージに上がるのだった。</p></div><div class="L-en"><p>Elizabee, invited as a special guest as Darjeeling royalty, declares the &#x27;banquet&#x27; open. This is Pa-ri Chiho, a star where banquets are held all year and dancers from across the universe gather. On stage all kinds of steps unfold to the music and the venue heats up. <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span> and <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> took the stage full of enthusiasm, but for some reason the crowd&#x27;s energy only dropped, people drifted to other stages one or two at a time, and finally no one was left. &#x27;......Why! Are you saying my dance is no good!?&#x27; Shoulders slumped, the two hear a cheer, &#x27;Wow!&#x27;. On stage, bears (the twin Kuma) are nailing flashy breaks. Perfectly in sync, and the audience gradually syncs with their moves too. Seeing it, <span class="pn" data-img="../maimai_art/01_51bc1af5b5f8.png">Otohime</span> and <span class="pn" data-img="../maimai_art/02_36dcb173d50e.png">Raz</span> nod with sparkling eyes, &#x27;That&#x27;s it!&#x27;, and take the stage again.</p></div>
+      </div>
+    </article>
+    <article class="song">
+      <a href="../maimai_art/party-2_b9c086ade7d6.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party-2_b9c086ade7d6.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#2</span> <a class="stitle" href="https://www.youtube.com/watch?v=xrOzDBYUtEc" target="_blank" rel="noopener" title="YouTube"><span class="L-ko">삼바디! <small class="jp orig">サンバディ！</small></span><span class="L-ja"><span class="jp">サンバディ！</span></span><span class="L-en">Somebody! <small class="jp orig">サンバディ！</small></span> <span class="yt">▶</span></a></h4>
+        <p class="artist">水野健治 feat.光吉猛修</p>
+        <div class="L-ko"><p class="muted">공식 스토리 텍스트가 없는 곡입니다.</p></div><div class="L-ja"><p class="muted jp">ストーリーテキストはありません。</p></div><div class="L-en"><p class="muted">This song has no official story text.</p></div>
+      </div>
+    </article>
+    <article class="song">
+      <a href="../maimai_art/party-3_0c5028ed6bcf.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party-3_0c5028ed6bcf.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#3</span> <a class="stitle" href="https://www.youtube.com/watch?v=BXnOpduS3LU" target="_blank" rel="noopener" title="YouTube">Horoscope Express <span class="yt">▶</span></a></h4>
+        <p class="artist">pan</p>
+        <div class="L-ko"><p class="muted">공식 스토리 텍스트가 없는 곡입니다.</p></div><div class="L-ja"><p class="muted jp">ストーリーテキストはありません。</p></div><div class="L-en"><p class="muted">This song has no official story text.</p></div>
+      </div>
+    </article>
+    <article class="song">
+      <a href="../maimai_art/party-4_80fc5a098420.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party-4_80fc5a098420.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#4</span> <a class="stitle" href="https://www.youtube.com/watch?v=f_wtQOPRlZA" target="_blank" rel="noopener" title="YouTube">Party☆People☆Princess <span class="yt">▶</span></a></h4>
+        <p class="artist">Sound Artz</p>
+        <div class="L-ko"><p class="muted">공식 스토리 텍스트가 없는 곡입니다.</p></div><div class="L-ja"><p class="muted jp">ストーリーテキストはありません。</p></div><div class="L-en"><p class="muted">This song has no official story text.</p></div>
+      </div>
+    </article></div>
+  <p class="meta"><a href="https://www.youtube.com/watch?v=eg5rXYJ1a-I" target="_blank"><span class="L-ko">지방 영상 ▶</span><span class="L-ja">ちほー動画 ▶</span><span class="L-en">Chiho video ▶</span></a></p>
+  </div>
+</section>
+<section class="area" id="a-party2" style="--bg:url('../maimai_art/bg/party2.jpg')">
+  <div class="ahead">
+    <header><span class="ver">BUDDiES PLUS</span><h3><span class="L-ko">파리 지방 2 <small class="jp orig">パーリィちほー2</small></span><span class="L-ja"><span class="jp">パーリィちほー2</span></span><span class="L-en">Pa-ri Chiho 2 <small class="jp orig">パーリィちほー2</small></span></h3></header>
+    <p class="tagline jp">宴で優勝した<span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">乙姫</span>と<span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">ラズ</span>は、解散前にこの星を観光しようと言う事になったのですが…？</p>
+    <a class="loc" href="../maimai_art/location/party2.png" target="_blank"><img loading="lazy" src="../maimai_art/location/party2.png" alt=""></a>
+  </div>
+  <div class="abody">
+  <div class="L-ko"><p>연회에서 우승한 <span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">오토히메</span>와 <span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">라즈</span>는 해산하기 전에 이 별을 관광하기로 한다. 두 사람이 들른 곳은 아주 레트로한 외관의 게임센터. 그러나 그곳에 늘어선 것은 자신의 파라미터가 게임 캐릭터에 반영되어 대전할 수 있는 최신예 격투 게임이었다.</p><p>각 별의 강자들이 모여드는 상황에 <span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">오토히메</span>의 승부욕이 불타오른다. <span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">라즈</span>의 만류도 듣지 않고 도전장을 내미는데……? 후야제에서는 두 사람이 &#x27;너희 별의 춤을 가르쳐 줘!&#x27;라는 부탁에 귀여운 여우 댄스 &#x27;노자로릭&#x27;을 선보인다.</p></div><div class="L-ja"><p class="jp"><span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">乙姫</span>と<span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">ラズ</span>が立ち寄ったのは、何ともレトロな外観のゲームセンター。しかしそこに並ぶのは、自身のパラメーターが、ゲームキャラクターに反映されて対戦できると言う、最新鋭の格闘ゲームだったのです。各星の猛者たちが集まるそのシチュエーションに、<span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">乙姫</span>の勝負魂が燃え上がりました。<span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">ラズ</span>の制止も聞かずに名乗りを上げますが……？</p></div><div class="L-en"><p>Having won the banquet, <span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">Otohime</span> and <span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">Raz</span> decide to sightsee on this star before parting ways. Where they drop in is an arcade with a very retro exterior. But lined up inside are cutting-edge fighting games that reflect your own parameters in a game character for battles.</p><p>With strong players from every star gathering, <span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">Otohime</span>&#x27;s competitive spirit flares up. Ignoring <span class="pn" data-img="../maimai_art/04_9161bfe406b3.png">Raz</span>&#x27;s protests, she throws down a challenge......? At the after-party, asked &#x27;Teach us your star&#x27;s dance!&#x27;, the two show off a cute fox dance, &#x27;Nojarolic&#x27;.</p></div>
+  <h5><span class="L-ko">등장 캐릭터</span><span class="L-ja">キャラクター</span><span class="L-en">Characters</span></h5>
+  <div class="chars">
+    <article class="char">
+      <a href="../maimai_art/01_33e2df8e2de8.png" target="_blank"><img loading="lazy" src="../maimai_art/01_33e2df8e2de8.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">오토히메 (버디즈 플러스) <small class="jp orig">乙姫（ばでぃーずぷらす）</small></span><span class="L-ja"><span class="jp">乙姫（ばでぃーずぷらす）</span></span><span class="L-en">Otohime (BUDDiES PLUS) <small class="jp orig">乙姫（ばでぃーずぷらす）</small></span></h4>
+        <p class="team"><span class="L-ko">용궁성 <small class="jp orig">竜宮城</small></span><span class="L-ja"><span class="jp">竜宮城</span></span><span class="L-en">Ryugu Palace <small class="jp orig">竜宮城</small></span></p>
+        <div class="L-ko"><p>게임센터는 떠들썩한 연회 같아서 아주 좋아하는 <span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">오토히메</span>. 평소엔 <span class="pn" data-img="../maimai_art/04_f1e420e66dcb.png">거북이</span>·<span class="pn" data-img="../maimai_art/05_8f9ff539040f.png">도미</span>와 리듬 게임을 하지만, 이번엔 격투 게임에 첫 도전! &#x27;저 녀석 승부 상대를 찾고 있구나! 나이스 타이밍이다!&#x27;</p></div><div class="L-ja"><p class="jp">ゲームセンターは賑やかな宴の様で大好きな<span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">乙姫</span>。普段は音ゲーを亀鯛と遊んだりしているが、今回格闘ゲームに初挑戦！</p></div><div class="L-en"><p><span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">Otohime</span> loves arcades because they&#x27;re lively like banquets. Usually she plays rhythm games with the turtle and sea bream, but this time it&#x27;s her first fighting game! &#x27;That fellow is looking for an opponent! Nice timing!&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">저 녀석 승부 상대를 찾고 있구나!<br>나이스 타이밍이다!</span><span class="L-ja">あやつ勝負の相手を探しておるな！<br>ナイスタイミングじゃ！</span><span class="L-en">That fellow is looking for an opponent!<br>Nice timing!</span>」</p>
+        <p class="credit">illust: SEGA</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/02_bc2fe2009db0.png" target="_blank"><img loading="lazy" src="../maimai_art/02_bc2fe2009db0.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">라즈 (버디즈 플러스) <small class="jp orig">ラズ（ばでぃーずぷらす）</small></span><span class="L-ja"><span class="jp">ラズ（ばでぃーずぷらす）</span></span><span class="L-en">Raz (BUDDiES PLUS) <small class="jp orig">ラズ（ばでぃーずぷらす）</small></span></h4>
+        <p class="team">CAFÉ MiLK</p>
+        <div class="L-ko"><p>게임센터에서 즐겁게 노는 건 좋지만, 여기 모인 사람들은 번뜩이는 눈이 너무 무서워! 게임이라기보다 시합 같은 살벌한 분위기에 &#x27;으앙~&#x27; 하고 잔뜩 움츠러든다.</p></div><div class="L-ja"><p class="jp">ゲームセンターで楽しく遊ぶのは好きだけど、ここに集まるみんなはギラギラした目でとっても怖そう！ゲームと言うよりは、試合のようなピリピリした空気に「ふええぇ～ん」とおよび腰。</p></div><div class="L-en"><p>Having fun at the arcade is great, but the people gathered here have scary glinting eyes! In a cutthroat atmosphere more like a match than a game, she shrinks back, &#x27;Waah~&#x27;.</p></div>
+        <p class="serif">「<span class="L-ko"><span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">오토히메</span>~ 잠깐 여기……<br>아이 참, 잡아당기지 마~!</span><span class="L-ja"><span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">乙姫</span>ちゃん～ちょっとここ……<br>ってもう、引っ張らないで～！</span><span class="L-en"><span class="pn" data-img="../maimai_art/03_f6bc925b2331.png">Otohime</span>~ wait, here......<br>Jeez, don&#x27;t pull me~!</span>」</p>
+        <p class="credit">illust: SEGA</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/03_f6bc925b2331.png" target="_blank"><img loading="lazy" src="../maimai_art/03_f6bc925b2331.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">오토히메 (노자로릭) <small class="jp orig">乙姫（のじゃロリック）</small></span><span class="L-ja"><span class="jp">乙姫（のじゃロリック）</span></span><span class="L-en">Otohime (Nojarolic) <small class="jp orig">乙姫（のじゃロリック）</small></span></h4>
+        <p class="team"><span class="L-ko">용궁성 <small class="jp orig">竜宮城</small></span><span class="L-ja"><span class="jp">竜宮城</span></span><span class="L-en">Ryugu Palace <small class="jp orig">竜宮城</small></span></p>
+        <div class="L-ko"><p>후야제에서 &#x27;너희 별의 춤을 가르쳐 줘!&#x27;라는 말을 들은 두 사람은 귀여운 여우 댄싱을 선보인다! &#x27;노자로릭이 시작된다!&#x27;</p></div><div class="L-ja"><p class="jp">後夜祭で「君の星の踊りを教えて！」と言われた二人は、かわいいキツネダンシングを披露！</p></div><div class="L-en"><p>Asked at the after-party &#x27;Teach us your star&#x27;s dance!&#x27;, the two show off cute fox dancing! &#x27;Nojarolic begins!&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">노자로릭이 시작된다!</span><span class="L-ja">のじゃロリックがはじまるぞ！</span><span class="L-en">Nojarolic begins!</span>」</p>
+        <p class="credit">illust: 間明田</p>
+      </div>
+    </article>
+    <article class="char">
+      <a href="../maimai_art/04_9161bfe406b3.png" target="_blank"><img loading="lazy" src="../maimai_art/04_9161bfe406b3.png" alt=""></a>
+      <div class="cbody">
+        <h4><span class="L-ko">라즈 (노자로릭) <small class="jp orig">ラズ（のじゃロリック）</small></span><span class="L-ja"><span class="jp">ラズ（のじゃロリック）</span></span><span class="L-en">Raz (Nojarolic) <small class="jp orig">ラズ（のじゃロリック）</small></span></h4>
+        <p class="team">CAFÉ MiLK</p>
+        <div class="L-ko"><p>&#x27;우리 별엔 &quot;여름 축제&quot;라는 게 있어~&#x27; 하며, 솔트가 동쪽 나라를 여행했을 때 들려준 이야기를 선보였다. &#x27;춤추고 춤춰지고 오도랸세~♪&#x27;</p></div><div class="L-ja"><p class="jp">私達の星には「夏祭り」って言うのがあってね～、とソルトが東の国を旅した時の話を披露した。</p></div><div class="L-en"><p>&#x27;Our star has something called a &quot;summer festival&quot;~&#x27;, she said, performing a story Salt told from her travels in an eastern land. &#x27;Dance and be danced, odoryanse~♪&#x27;</p></div>
+        <p class="serif">「<span class="L-ko">춤추고 춤춰지고<br>오도랸세~ 야♪</span><span class="L-ja">踊り 踊られ<br>おどりゃんせ～、だよ♪</span><span class="L-en">Dance and be danced<br>odoryanse~ ya♪</span>」</p>
+        <p class="credit">illust: 間明田</p>
+      </div>
+    </article></div>
+  <h5><span class="L-ko">에피소드 (곡별 스토리)</span><span class="L-ja">エピソード（楽曲ストーリー）</span><span class="L-en">Episodes (story per song)</span></h5>
+  <div class="songs">
+    <article class="song">
+      <a href="../maimai_art/party2-1_f1de9ed41d5f.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party2-1_f1de9ed41d5f.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#1</span> <a class="stitle" href="https://www.youtube.com/watch?v=bBDMPwcHuag" target="_blank" rel="noopener" title="YouTube"><span class="L-ko">에스오에스 <small class="jp orig">エスオーエス</small></span><span class="L-ja"><span class="jp">エスオーエス</span></span><span class="L-en">S.O.S. <small class="jp orig">エスオーエス</small></span> <span class="yt">▶</span></a></h4>
+        <p class="artist">カロンズベカラズ</p>
+        <div class="L-ko"><p>고양이 같은 외계인이 가시 방망이를 든 모히칸을 날려 버린다. 의상만 세기말이지 잡몹이었던 모양. &#x27;아, 형님~!!!&#x27; 하고 달려온 건 체격 차가 심한 2인조. 세 사람은 초보자에게 격투 게임 승부를 걸어 잔돈을 뜯어내는 양아치였지만, 오늘은 상대를 잘못 고른 듯하다. &#x27;그대, 약한 자를 괴롭히는 건 좋지 않구나.&#x27; 고양이형 외계인 BOUBOU가 돌아보니, 씨익 웃는 긴 머리 소녀와 그 뒤에 겁먹은 토끼귀 소녀가 서 있다. &#x27;불만 있으면 거기 앉아.&#x27; 맞은편 게임기를 가리키는 BOUBOU의 말에 소녀는 브이 사인을 하며 답했다. &#x27;바라던 바다!&#x27;</p></div><div class="L-ja"><p class="jp">ネコのような異星人が、トゲトゲバットをもったモヒカンをぶっとばした。<br>衣装だけは世紀末だが、雑魚だったらしい。「ア、アニキ～!!!」と叫んで駆け寄ったのは、随分体格差のある二人組だ。三人は、初心者相手に格闘ゲーム勝負を仕掛けては、小銭を巻き上げているチンピラだったが、今日はカモにする相手を間違えたようだ。<br><br>「おぬし、弱い者いじめは感心しないのう」<br>声がして、ネコ型異星人のBOUBOUが振り向くと、そこには二ッと笑う長髪の少女と、その後ろにおびえた様子の兎耳の少女が立っている。「文句があるなら、そこに座れよ」と、対面のゲームマシンを指すBOUBOUの言葉に「望むところじゃ！」と少女はピースして答えた。</p></div><div class="L-en"><p>A cat-like alien sends a mohawk with a spiked club flying. Post-apocalyptic costume aside, he was just a mook. &#x27;Ah, boss~!!!&#x27; Running up is a duo with a huge size difference. The three were punks who challenged beginners to fighting-game matches and took their change, but today they seem to have picked the wrong opponent. &#x27;You there, picking on the weak is not nice.&#x27; When the cat alien BOUBOU turns, there stands a long-haired girl grinning, with a frightened bunny-eared girl behind her. &#x27;If you&#x27;ve got a problem, sit there.&#x27; At BOUBOU&#x27;s words, pointing to the machine opposite, the girl answered with a V sign: &#x27;Just what I wanted!&#x27;</p></div>
+      </div>
+    </article>
+    <article class="song">
+      <a href="../maimai_art/party2-2_498fb6f7040d.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party2-2_498fb6f7040d.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#2</span> <a class="stitle" href="https://www.youtube.com/watch?v=Qrsr5wBZNFE" target="_blank" rel="noopener" title="YouTube"><span class="L-ko">노자로릭 <small class="jp orig">のじゃロリック</small></span><span class="L-ja"><span class="jp">のじゃロリック</span></span><span class="L-en">Nojarolic <small class="jp orig">のじゃロリック</small></span> <span class="yt">▶</span></a></h4>
+        <p class="artist">なみぐる feat.ちょこ 桃寝ちのい</p>
+        <div class="L-ko"><p class="muted">공식 스토리 텍스트가 없는 곡입니다.</p></div><div class="L-ja"><p class="muted jp">ストーリーテキストはありません。</p></div><div class="L-en"><p class="muted">This song has no official story text.</p></div>
+      </div>
+    </article>
+    <article class="song">
+      <a href="../maimai_art/party2-3_9ecafda233be.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party2-3_9ecafda233be.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#3</span> <a class="stitle" href="https://www.youtube.com/watch?v=VnYg3IyFPwU" target="_blank" rel="noopener" title="YouTube">Edelweiss <span class="yt">▶</span></a></h4>
+        <p class="artist">やどりぎ</p>
+        <div class="L-ko"><p class="muted">공식 스토리 텍스트가 없는 곡입니다.</p></div><div class="L-ja"><p class="muted jp">ストーリーテキストはありません。</p></div><div class="L-en"><p class="muted">This song has no official story text.</p></div>
+      </div>
+    </article>
+    <article class="song">
+      <a href="../maimai_art/party2-4_ba4721272ce9.png" target="_blank"><img class="jacket" loading="lazy" src="../maimai_art/party2-4_ba4721272ce9.png" alt=""></a>
+      <div class="sbody">
+        <h4><span class="no">#4</span> <a class="stitle" href="https://www.youtube.com/watch?v=QyHjp1qNK3o" target="_blank" rel="noopener" title="YouTube">QuiQ <span class="yt">▶</span></a></h4>
+        <p class="artist">owl＊tree feat.nie＊tree</p>
+        <div class="L-ko"><p class="muted">공식 스토리 텍스트가 없는 곡입니다.</p></div><div class="L-ja"><p class="muted jp">ストーリーテキストはありません。</p></div><div class="L-en"><p class="muted">This song has no official story text.</p></div>
+      </div>
+    </article></div>
+  <p class="meta"><a href="https://www.youtube.com/watch?v=bBDMPwcHuag" target="_blank"><span class="L-ko">지방 영상 ▶</span><span class="L-ja">ちほー動画 ▶</span><span class="L-en">Chiho video ▶</span></a></p>
+  </div>
+</section>
+<div class="pager"><a href="chiho-hapifes.html">← <span class="L-ko">하피페스 지방 <small class="jp orig">ハピフェスちほー</small></span><span class="L-ja"><span class="jp">ハピフェスちほー</span></span><span class="L-en">HapiFes Chiho <small class="jp orig">ハピフェスちほー</small></span></a><a href="index.html"><span class="L-ko">지방 목록</span><span class="L-ja">ちほー一覧</span><span class="L-en">Chiho list</span></a><a href="chiho-nanairo.html"><span class="L-ko">나나이로 지방 <small class="jp orig">なないろちほー</small></span><span class="L-ja"><span class="jp">なないろちほー</span></span><span class="L-en">Nanairo Chiho <small class="jp orig">なないろちほー</small></span> →</a></div></div><script>
+(function(){
+const b=document.body;const LS=['ko','ja','en'];const set=l=>{if(!LS.includes(l))l='ko';LS.forEach(x=>b.classList.toggle('lang-'+x,x===l));document.documentElement.lang=l;try{localStorage.setItem('mmLang',l)}catch(e){}};
+let l='ko';try{l=localStorage.getItem('mmLang')||'ko'}catch(e){}set(l);
+document.querySelectorAll('.lang button').forEach(x=>x.onclick=()=>set(x.dataset.l));
+const q=document.getElementById('q');if(q)q.oninput=()=>{const t=q.value.trim().toLowerCase();
+document.querySelectorAll('.area,.kchar').forEach(a=>a.classList.toggle('hide',!!t&&!a.textContent.toLowerCase().includes(t)));};
+const pop=document.createElement('div');pop.id='pop';const im=document.createElement('img');pop.appendChild(im);b.appendChild(pop);
+const place=e=>{const w=166,h=166;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth)x=e.clientX-w-10;if(y+h>innerHeight)y=e.clientY-h-10;pop.style.left=x+'px';pop.style.top=y+'px'};
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.pn');if(!t)return;im.src=t.dataset.img;pop.style.display='block';place(e)});
+document.addEventListener('mousemove',e=>{if(pop.style.display==='block')place(e)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.pn'))pop.style.display='none'});
+})();
+</script></body></html>
